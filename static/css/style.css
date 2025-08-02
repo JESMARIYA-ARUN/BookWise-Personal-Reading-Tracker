@@ -1,0 +1,708 @@
+:root {
+  --color-primary: #2a9d8f;       
+  --color-primary-hover: #1f6f64; 
+  --color-secondary: #e9c46a;     
+  --color-text: #333;             
+  --color-bg: #fdf6e3;           
+  --color-card-bg: #fff;          
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow-hover: rgba(0, 0, 0, 0.2);
+  --color-accent: #27ae60;       
+}
+
+/* 
+   Global Reset and Base Styles
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 
+   Fixed Header / Navbar Styles
+*/
+header {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Fixed position */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 5px var(--color-shadow);
+  transition: background-color 0.3s ease;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--color-secondary);
+}
+
+/*
+   Main Content Styling 
+   Padding-top accounts for fixed header height (~60px)
+*/
+main {
+    flex: 1;
+    padding: 6rem 1rem;
+    max-width: 1200px; /* ⬅️ Wider for laptops */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   Responsive Design for Navbar and Layout
+========================= */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  main {
+    padding: 4rem 1rem 1rem;
+    max-width: 100%;
+  }
+}
+
+/* =========================
+   Button Styling (Uniform)
+========================= */
+.btn, 
+.status-form button, 
+form button {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover,
+.status-form button:hover,
+form button:hover,
+.btn:focus,
+.status-form button:focus,
+form button:focus {
+  background-color: var(--color-primary-hover);
+}
+
+/* 
+   Homepage  Section 
+*/
+.homepage-full {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+.hero-content {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.hero-content p{
+    margin:15px;
+}
+
+.quote-bubbles-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  max-width: 900px;
+}
+.quotes {
+  background-color: #fefae0;
+  padding: 2rem 1rem;
+  margin-bottom: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quotes h2 {
+  color: #2a9d8f;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  text-shadow: 1px 1px 2px #ccc;
+}
+
+.quote-bubble {
+  width: 280px;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+  position: relative;
+  animation: floatY 4s ease-in-out infinite alternate;
+}
+
+/* Animate vertical floating */
+@keyframes floatY {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(12px);
+  }
+}
+
+.author {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #666;
+  text-align: right;
+}
+.quote-bubbles {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.quote-bubble:hover {
+  transform: scale(1.05);
+  box-shadow: 5px 10px 25px rgba(0,0,0,0.15);
+}
+
+.quote-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 25px;
+  width: 25px;
+  height: 25px;
+  background: linear-gradient(135deg, #f7cac9, #92a8d1);
+  border-radius: 0 0 15px 0;
+  transform: rotate(45deg);
+  box-shadow: 3px 6px 15px rgba(0,0,0,0.1);
+}
+
+.author {
+  display: block;
+  margin-top: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  color: #2a2a72;
+  font-size: 0.9rem;
+  text-align: right;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-8px) translateX(5px); }
+}
+
+.quote-bubble:nth-child(1) {
+  animation: float 6s ease-in-out infinite;
+}
+
+.quote-bubble:nth-child(2) {
+  animation: float 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.quote-bubble:nth-child(3) {
+  animation: float 7s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.quote-bubble:nth-child(4) {
+  animation: float 6.5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+
+/* 
+   Homepage Hero Animation
+ */
+.hero-content.animate-fade {
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 
+   Library Page / Book Cards
+ */
+.library-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.filter-dropdown {
+  padding: 0.4rem 0.8rem;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  cursor: pointer;
+}
+
+/* Container holding all the book cards */
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+
+@media (max-width: 700px) {
+  .book-list {
+    grid-template-columns: 1fr; /* 1 column on small screens */
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .book-list {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+  }
+}
+
+@media (min-width: 1001px) {
+  .book-list {
+    grid-template-columns: repeat(3, 1fr); /* max 3 columns on large screens */
+  }
+}
+
+/* Each book card style */
+.book-card {
+  background-color: var(--color-card-bg);
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book-card:hover {
+  box-shadow: 0 6px 14px var(--color-shadow-hover);
+}
+
+.book-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.book-card p {
+  margin: 0.25rem 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+
+.book-card h3 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.3rem;
+  color: #2c3e50;
+}
+
+.book-card strong {
+  color: #34495e;
+}
+
+.status-form {
+  margin-top: 1rem;
+}
+
+.status-form label {
+  margin-right: 0.5rem;
+  font-weight: 600;
+}
+
+.status-form select {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  border: 1px solid #aaa;
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+
+/* Status update button matches primary buttons */
+.status-form button {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.status-form button:hover {
+  background-color: var(--color-accent);
+}
+
+/* Hide elements with the class 'hidden' */
+.hidden {
+    display: none;
+}
+
+/* Star ratings style */
+p strong + span, p strong + * {
+  display: inline-block;
+  margin-left: 0.2rem;
+  color: #f1c40f;
+  font-size: 1.1rem;
+  letter-spacing: 0.05rem;
+}
+
+
+/* Forms common styles */
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+}
+
+form label {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+form input[type="text"],
+form select,
+form textarea,
+form input[type="email"] {
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+form textarea {
+  min-height: 100px;
+}
+
+form button {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 0.6rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover,
+form button:focus {
+  background-color: var(--color-primary-hover);
+}
+
+/* Add Book & Contact Us Forms */
+.add-book-form,
+.contact-section form {
+    width: 100%;
+    max-width: 1000px; 
+    margin: 2rem auto;
+    padding: 2rem 2.5rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+.add-book-section h2{
+  text-align: center;
+    margin-bottom: 1.5rem;
+    color: #264653;
+    font-size: 1.8rem;
+}
+
+/* Inputs, selects, and textarea inside the form */
+.add-book-form input,
+.add-book-form select,
+.add-book-form textarea,
+.contact-section form input,
+.contact-section form textarea {
+  width: 100%;
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* Button inside form */
+.add-book-form button,
+.contact-section form button {
+  background-color: #2a9d8f;
+  color: white;
+  font-weight: bold;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-book-form button:hover,
+.contact-section form button:hover {
+  background-color: #21867a;
+}
+
+@media (max-width: 600px) {
+  .add-book-form,
+  .contact-section form {
+    padding: 1rem;
+  }
+}
+
+
+/* Reviews list */
+#reviews-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* 
+   Review Form Styling 
+ */
+.review-form form {
+    width: 100%;
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem 2.5rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.review-form h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #264653;
+    font-size: 1.8rem;
+}
+
+.review-form form input[type="text"],
+.review-form form textarea,
+.review-form form select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* Review form submit button */
+.review-form form button {
+    background-color: #2a9d8f;
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    align-self: flex-start;
+}
+
+.review-form form button:hover {
+    background-color: #1f6f64;
+}
+
+@media (min-width: 768px) {
+    .review-form form {
+        padding: 2.5rem 3rem;
+    }
+}
+
+
+.review-item {
+  background-color: #fff3e0;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  border-left: 4px solid #e76f51; 
+  box-shadow: 0 2px 5px var(--color-shadow);
+}
+
+.review-item h3 {
+  margin-bottom: 0.25rem;
+  color: #264653;
+}
+/* 
+   Contact Form Section Styling
+ */
+.contact-us h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #264653;
+    font-size: 1.8rem;
+}
+.contact-form-section {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #264653;
+    font-size: 2rem;
+}
+
+/* Flash message style */
+.flash-messages {
+    list-style: none;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 6px;
+}
+
+/* Contact form fields */
+.contact-form-section form input[type="text"],
+.contact-form-section form input[type="email"],
+.contact-form-section form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+/* Footer styling */
+footer {
+  background-color: #264653;
+  color: white;
+  text-align: center;
+  padding: 1
+  rem 2rem;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  main {
+    padding: 4rem 1rem 1rem;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}  {# Inherit structure and layout from base.html #}
+
+{% block content %}  {# Define content block to override in base.html #}
+
+
+  <!-- Hero Section: Welcome message and call-to-action -->
+  <section class="hero">
+    <div class="hero-content">
+      <!-- Website heading -->
+      <h1>Welcome to BookWise</h1>
+
+      <!-- Brief introduction text -->
+      <p>Track your reading journey, add reviews, and explore your library of books!</p>
+
+      <!-- Button linking to the Library page -->
+      <a href="{{ url_for('library') }}" class="btn">Go to Library</a>
+    </div>
+  </section>
+
+  <!-- Inspirational Quotes Section -->
+  <section class="quotes">
+    <div class="quote-bubbles-container">
+
+      <!-- Quote Bubble 1 -->
+      <div class="quote-bubble">
+        <p>📖 “A book is a garden, an orchard, a storehouse, a party, a company by the way, a counselor, a multitude of counselors.”</p>
+        <span class="author">— Charles Baudelaire</span>
+      </div>
+
+      <!-- Quote Bubble 2 -->
+      <div class="quote-bubble">
+        <p>📚 “I find television very educating. Every time somebody turns on the set, I go into the other room and read a book.”</p>
+        <span class="author">— Groucho Marx</span>
+      </div>
+
+      <!-- Quote Bubble 3 -->
+      <div class="quote-bubble">
+        <p>📘 “If you only read the books that everyone else is reading, you can only think what everyone else is thinking.”</p>
+        <span class="author">— Haruki Murakami</span>
+      </div>
+
+    </div>
+  </section>
+
+<!-- Link to JavaScript for interactivity -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% endblock %}

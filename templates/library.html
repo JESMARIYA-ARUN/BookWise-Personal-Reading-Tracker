@@ -1,0 +1,75 @@
+{% extends 'base.html' %}  {# Inherit layout from base.html #}
+
+{% block content %}
+<div class="library-container">
+
+  <!-- Search bar for filtering books by keyword -->
+  <input type="text" id="search" placeholder="Search books..." class="search-input">
+
+  <!-- Filter dropdown for book status -->
+  <form method="get" action="{{ url_for('library') }}">
+    <select name="status_filter" onchange="this.form.submit()" class="filter-dropdown">
+      <option value="" {% if not selected_status %}selected{% endif %}>All</option>
+      <option value="Reading" {% if selected_status == 'Reading' %}selected{% endif %}>Reading</option>
+      <option value="Finished" {% if selected_status == 'Finished' %}selected{% endif %}>Finished</option>
+      <option value="Planned" {% if selected_status == 'Planned' %}selected{% endif %}>Planned</option>
+    </select>
+  </form>
+
+  <!-- Book cards list -->
+  <div id="book-list" class="book-list">
+
+    {# Loop through all books and display each one as a card #}
+    {% for book in books %}
+    <div class="book-card" onclick="toggleStatusForm('{{ loop.index }}')">
+      
+      <!-- Book details -->
+      <h3>{{ book.title }}</h3>
+      <p><strong>Author:</strong> {{ book.author }}</p>
+      <p><strong>Genre:</strong> {{ book.genre }}</p>
+      <p><strong>Status:</strong> {{ book.status }}</p>
+
+      <!-- Book Review -->
+      <p><strong>Review:</strong>
+        {% if book.review and book.review|string and book.review|trim %}
+          {{ book.review }}
+        {% else %}
+          <em>No review yet.</em>
+        {% endif %}
+      </p>
+
+      <!-- Star Rating -->
+      <p><strong>Rating:</strong>
+        <span>
+          {% if book.rating is not none %}
+            {% for i in range(book.rating|int) %}★{% endfor %}
+            {% for i in range(5 - book.rating|int) %}☆{% endfor %}
+          {% else %}
+            ☆☆☆☆☆
+          {% endif %}
+        </span>
+      </p>
+
+      <!-- Status Update Form (hidden by default) -->
+      <form method="POST" action="{{ url_for('update_status', title=book.title) }}"
+            id="status-form-{{ loop.index }}" class="status-form hidden">
+        <label for="status">Change Status:</label>
+        <select name="status" id="status-select-{{ loop.index }}">
+          <option value="Planned" {% if book.status == 'Planned' %}selected{% endif %}>Planned</option>
+          <option value="Reading" {% if book.status == 'Reading' %}selected{% endif %}>Reading</option>
+          <option value="Finished" {% if book.status == 'Finished' %}selected{% endif %}>Finished</option>
+        </select>
+        <button type="submit">Update Status</button>
+      </form>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Link to external JavaScript functionality -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

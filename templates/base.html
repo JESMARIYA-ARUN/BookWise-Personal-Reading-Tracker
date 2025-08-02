@@ -1,0 +1,46 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>BookWise – Personal Reading Tracker</title>
+
+    <!-- Link to the external CSS stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- Header section containing title and navigation -->
+<header>
+    <!-- Website title/logo -->
+    <h1>📚 BookWise</h1>
+
+    <!-- Navigation menu with links to main pages -->
+    <nav>
+        <ul>
+            <!-- Flask's url_for generates dynamic URLs based on route names -->
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('library') }}">Library</a></li>
+            <li><a href="{{ url_for('add_book') }}">Add Book</a></li>
+            <li><a href="{{ url_for('book_reviews') }}">Reviews</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Main content block to be filled by individual pages -->
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- Footer that stays consistent across all pages -->
+<footer>
+    <p>&copy; 2025 BookWise. All rights reserved.</p>
+</footer>
+
+<!-- Link to the external JavaScript file for interactivity -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
