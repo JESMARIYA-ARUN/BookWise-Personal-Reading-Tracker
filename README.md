@@ -1,76 +1,60 @@
 #  BookWise – Personal Reading Tracker
 
-BookWise is a Flask-based web application that helps users log, review, and manage books they are reading, have read, or plan to read. It offers a user-friendly interface, dynamic filtering, status updates, and review functionality.
-
-![BookWise Screenshot](images/demo-screenshot.png)
+BookWise is a Flask-based web application that helps users track their reading journey.  
+You can add books, update their status, write reviews, and manage them with a connected PostgreSQL database.  
+The app is fully deployed and hosted on **Render**.  
 
 ---
 
 ##  Features
-
--  **Track Your Reading**: Add books with title, author, genre, and status (Planned, Reading, Finished).
--  **Review and Rate**: Submit reviews and rate finished books with a 1–5 star scale.
--  **Search and Filter**: Live search and dropdown filters to browse books easily.
--  **Update Status**: Click a book card to change its reading status using a dynamic form.
--  **Interactive Quotes**: Inspiring book quotes animated on the homepage.
--  **Contact Form**: Reach out via a contact form with validation.
--  **Responsive Design**: Optimized for desktops, tablets, and mobile devices.
--  **OOP Integration**: Uses Python classes for book modeling and review management.
--  **Deployed on Render.com**
+- Add new books (Title, Author, Genre, Status).  
+- Update book status (`Planned`, `Reading`, `Finished`).  
+- Add reviews and ratings for books.  
+- Delete books with confirmation.  
+- Contact form for user feedback (stored in database).  
+- Integrated with **PostgreSQL** for persistent storage.  
+- Deployed on **Render** with a cloud-hosted database.  
 
 ---
 
-## 🧱 Tech Stack
-
-- **Frontend**: HTML5, CSS3, JavaScript (vanilla)
-- **Backend**: Python 3, Flask
-- **Templating**: Jinja2
-- **Deployment**: Render.com
-- **Design**: Responsive layout, semantic HTML, accessible forms
+##  Tech Stack
+- **Backend:** Flask (Python)  
+- **Database:** PostgreSQL with Flask-SQLAlchemy  
+- **Frontend:** HTML, CSS, Jinja2 Templates, JavaScript  
+- **Deployment:** Render (Web Service + PostgreSQL Database)  
 
 ---
 
-## 🗃️ Project Structure
-bookwise/
-├── app.py
-├── models.py
-├── requirements.txt
-├── render.yaml
-├── static/
-│ ├── css/
-│ │ └── style.css
-│ ├── js/
-│ │ └── script.js
-│ └── images/
-├── templates/
-│ ├── base.html
-│ ├── home.html
-│ ├── library.html
-│ ├── review.html
-│ └── contact.html
-└── README.md
+##  Installation (Local Setup)
 
----
-
-## ⚙️ Setup Instructions (Local)
-**Clone the Repository**
+1. **Clone the Repository**
    ```bash
-   git clone https://github.com/your-username/bookwise.git
-   cd bookwise
-# Create virtual environment (Windows)
-python -m venv venv
+   git clone https://github.com/JESMARIYA-ARUN/BookWise-Personal-Reading-Tracker.git
+   cd BookWise-Personal-Reading-Tracker
+2. **Create and Activate Virtual Environment**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate     # Mac/Linux
+   venv\Scripts\activate        # Windows
+3. **Install Dependencies**
+   ```bash
+   pip install -r requirements.txt
+4. **Configure Database**
+   ```bash
+   Update config.py with your database credentials:
+   python
+   SQLALCHEMY_DATABASE_URI = 'postgresql://username:password@localhost:5432/bookwise_db'
+6. **Initialize Database**
+   ```bash
+   python
+   >>> from app import app, db
+   >>> with app.app_context():
+   ...     db.create_all()
 
-# Activate virtual environment (Windows)
-venv\Scripts\activate
-
-# -----------------------------------------
-# For macOS/Linux, uncomment the lines below:
-# python3 -m venv venv
-# source venv/bin/activate
-# -----------------------------------------
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the Flask app
-flask run
+7. **(Optional) Populate Sample Books**
+   ```bash
+   python populate_books.py
+8.  **Run the App**
+   ```bash
+   python app.py
+   App will be live at: http://127.0.0.1:5000/
