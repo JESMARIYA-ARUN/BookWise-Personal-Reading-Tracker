@@ -11,7 +11,7 @@ class Config:
     
     # PostgreSQL database URI
     SQLALCHEMY_DATABASE_URI = os.environ.get(
-        'DATABASE_URL', 'postgresql://postgres:jesus123@localhost:5432/bookwise_db'
+        'DATABASE_URL', 'postgresql://bookwise_db_5f3t_user:u01gwZ9BwmESieVK2xxhmGYc2LRsvb7G@dpg-d37b080gjchc73c4ilog-a.frankfurt-postgres.render.com/bookwise_db_5f3t'
     )
     
     # Disable SQLAlchemy event system (saves resources)
