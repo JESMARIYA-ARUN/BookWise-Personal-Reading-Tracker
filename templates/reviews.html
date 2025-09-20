@@ -25,7 +25,7 @@
             <option value="" disabled selected>Choose a book</option>
             {% for book in books %}
                 {% if book.status == 'Reading' or book.status == 'Finished' %}
-                    <option value="{{ book.title }}">{{ book.title }}</option>
+                    <option value="{{ book.id }}">{{ book.title }}</option>
                 {% endif %}
             {% endfor %}
         </select>

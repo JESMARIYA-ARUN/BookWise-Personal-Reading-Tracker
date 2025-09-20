@@ -336,6 +336,26 @@ form button:focus {
   margin: 2rem auto;
 }
 
+/* -----------------------------
+   Delete Book Button Styling
+   ----------------------------- */
+.delete-btn {
+    background-color: #e74c3c; /* Red color for delete */
+    color: #fff;               /* White text */
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+
 
 @media (max-width: 700px) {
   .book-list {

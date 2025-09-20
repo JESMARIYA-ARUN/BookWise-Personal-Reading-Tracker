@@ -1,35 +1,15 @@
 # routes.py
 # -----------------------------
-# This file contains all the Flask route definitions.
-# Keeping routes in a separate module improves maintainability
-# and separates business logic from the application setup (app.py).
+# Flask route definitions with PostgreSQL integration
+# -----------------------------
 
 from flask import render_template, request, redirect, url_for, flash
-from models import Book
+from models import db, Book ,ContactMessage  
+from sqlalchemy import func 
 
-# ------------------------
-# Sample Book Data
-# ------------------------
-
-books = [
-    Book("The Alchemist", "Paulo Coelho", "Fiction", "Finished", "Inspirational read!", 5),
-    Book("1984", "George Orwell", "Dystopian", "Reading", "", 4),
-    Book("Atomic Habits", "James Clear", "Self-help", "Planned"),
-    Book("To Kill a Mockingbird", "Harper Lee", "Classic", "Finished", "A timeless masterpiece.", 5),
-    Book("The Great Gatsby", "F. Scott Fitzgerald", "Classic", "Reading"),
-    Book("Sapiens", "Yuval Noah Harari", "Non-fiction", "Finished", "Eye-opening history!", 5),
-    Book("Educated", "Tara Westover", "Memoir", "Planned"),
-    Book("The Catcher in the Rye", "J.D. Salinger", "Classic", "Reading", "", 3),
-    Book("Becoming", "Michelle Obama", "Memoir", "Finished", "Very inspiring!", 5),
-    Book("The Hobbit", "J.R.R. Tolkien", "Fantasy", "Finished", "Magical journey!", 4),
-    Book("Meditations", "Marcus Aurelius", "Philosophy", "Planned"),
-    Book("The Power of Habit", "Charles Duhigg", "Self-help", "Reading"),
-    Book("Brave New World", "Aldous Huxley", "Dystopian", "Finished", "A bit chilling.", 4)
-]
-
-#Register all routes with the Flask app
+# Register all routes with the Flask app
 def initialize_routes(app):
-    
+
     # -----------------------------
     # Home Page Route
     # -----------------------------
@@ -43,18 +23,17 @@ def initialize_routes(app):
     # -----------------------------
     @app.route('/library', methods=['GET'])
     def library():
-        global books  # Access the main Book objects list
         # Get filter value from query parameters (?status_filter=Reading)
-        selected_status = request.args.get("status_filter")
+        status_filter = request.args.get("status_filter")
 
-        # Apply filter if provided, otherwise return all books
-        if selected_status:
-            filtered_books = [book.to_dict() for book in books if book.status == selected_status]
+        # Apply filter if provided, otherwise return all books from database
+        if status_filter:
+            books = Book.query.filter_by(status=status_filter).all()
         else:
-            filtered_books = [book.to_dict() for book in books]
+            books = Book.query.all()
 
         # Render the library page, passing books and filter value
-        return render_template("library.html", books=filtered_books, selected_status=selected_status)
+        return render_template('library.html', books=books, selected_status=status_filter)
 
     # -----------------------------
     # Add Book Route
@@ -67,29 +46,41 @@ def initialize_routes(app):
             author = request.form["author"]
             genre = request.form["genre"]
             status = request.form["status"]
+            # Check if book already exists
+            existing_book = Book.query.filter(
+                func.lower(Book.title) == title.lower(),
+                func.lower(Book.author) == author.lower()
+            ).first()
 
-        # Use the Book class method to add book
-            Book.add_book(books, title, author, genre, status)
-            flash(f"Book '{title}' added successfully!")
+            if existing_book:
+                flash(f"Book '{title}' already exists!")
+                return redirect(url_for('add_book'))
+
+            # Create a new Book object and save it to the database
+            new_book = Book(title=title, author=author, genre=genre, status=status)
+            try:
+                db.session.add(new_book)
+                db.session.commit()
+                #flash(f"Book '{title}' added successfully!")
+            except Exception as e:
+                db.session.rollback()
+                flash("Error adding book. Please try again.")
+                print("DB Error:", e)
             return redirect(url_for('library'))
 
-        # Render add_book form if GET request
+        # Render add book form for GET request
         return render_template("add_book.html")
 
     # -----------------------------
     # Update Status Route
     # -----------------------------
-    @app.route('/update-status/<title>', methods=['POST'])
-    def update_status(title):
-        new_status = request.form.get('status')
-        # Find the book by title
-        for book in books:
-            if book.title == title:
-                book.update_status(new_status)
-                flash(f"Status for '{title}' updated to {new_status}.")
-                break
-
-        # Redirect back to library
+    @app.route('/update-status/<int:book_id>', methods=['POST'])
+    def update_status(book_id):
+        book = Book.query.get(book_id)
+        if book:
+            new_status = request.form.get('status')
+            book.update_status(new_status)
+            db.session.commit()  # Save the new status to the database
         return redirect(url_for("library"))
 
     # -----------------------------
@@ -97,29 +88,25 @@ def initialize_routes(app):
     # -----------------------------
     @app.route('/book-reviews', methods=['GET', 'POST'])
     def book_reviews():
-        global books  # Use the main list of Book objects
-
         if request.method == "POST":
-            title = request.form.get("book_title")
+            book_id = request.form.get("book_title")
             review = request.form.get("review")
             rating = request.form.get("rating")
 
-            # Update the selected book with review and rating
-            if title and review and rating:
-                for book in books:
-                    if book.title == title:
-                        book.add_review(review, int(rating))
-                        flash(f"Review for '{title}' submitted successfully!")
-                        break
+            if book_id and review and rating:
+                book = Book.query.get(int(book_id))
+                if book:
+                    book.add_review(review, int(rating))
+                    db.session.commit()  # Save review and rating permanently
+                    flash(f"Review for '{book.title}' submitted successfully!")
             else:
                 flash("Please fill all the fields!")
 
-            # Redirect to avoid form resubmission
             return redirect(url_for('book_reviews'))
 
-        # For GET request: pass Book objects directly to template
+        # For GET request: get all books from database
+        books = Book.query.all()
         return render_template("reviews.html", books=books)
-
 
     # -----------------------------
     # Contact Page Route
@@ -132,9 +119,34 @@ def initialize_routes(app):
             subject = request.form["subject"]
             message = request.form["message"]
 
+            # Save message to database
+            new_message = ContactMessage(
+                name=name,
+                email=email,
+                subject=subject,
+                message=message
+            )
+            db.session.add(new_message)
+            db.session.commit()
+
             # Flash a confirmation message
             flash(f"Thank you {name}, your message has been received!")
+
             return redirect(url_for("contact"))
 
         # Render contact form
         return render_template("contact.html")
+    # -----------------------------
+    # Delete Book Route
+    # -----------------------------
+    @app.route('/delete-book/<int:book_id>', methods=['POST'])
+    def delete_book(book_id):
+    #Delete a book from the database
+        book = Book.query.get(book_id)
+        if book:
+            db.session.delete(book)
+            db.session.commit()
+        else:
+            flash("Book not found.")
+        return redirect(url_for('library'))
+

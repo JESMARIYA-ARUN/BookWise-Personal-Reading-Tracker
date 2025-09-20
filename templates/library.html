@@ -51,7 +51,7 @@
       </p>
 
       <!-- Status Update Form (hidden by default) -->
-      <form method="POST" action="{{ url_for('update_status', title=book.title) }}"
+      <form method="POST" action="{{ url_for('update_status', book_id=book.id) }}"
             id="status-form-{{ loop.index }}" class="status-form hidden">
         <label for="status">Change Status:</label>
         <select name="status" id="status-select-{{ loop.index }}">
@@ -61,6 +61,12 @@
         </select>
         <button type="submit">Update Status</button>
       </form>
+      <!-- Delete Book button -->
+      <form method="POST" action="{{ url_for('delete_book', book_id=book.id) }}" 
+            onsubmit="return confirm('Are you sure you want to delete this book?');">
+          <button type="submit" class="delete-btn">Delete Book</button>
+      </form>
+  
 
     </div>
     {% endfor %}

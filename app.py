@@ -1,20 +1,27 @@
 # app.py
+# -----------------------------
+# Main application entry point
+# -----------------------------
+
 from flask import Flask
-from routes import initialize_routes  # Import the function to register routes
+from models import db
+from routes import initialize_routes
+from config import Config
 
-# ------------------------
-# Initialize Flask app
-# ------------------------
 app = Flask(__name__)
-app.secret_key = 'your_secret_key'  # Needed for flash messages
+app.config.from_object(Config)
+app.secret_key = Config.SECRET_KEY
 
-# ------------------------
-# Register routes from routes.py
-# ------------------------
+# Initialize SQLAlchemy database
+db.init_app(app)
+
+# Create tables if they don't exist
+with app.app_context():
+    db.create_all()
+
+# Register all routes with the app
 initialize_routes(app)
 
-# ------------------------
-# Run the Flask app
-# ------------------------
 if __name__ == '__main__':
     app.run(debug=True)
+
